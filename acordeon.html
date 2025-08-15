@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acordeón RENOVARE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: inherit;
+            line-height: 1.2;
+        }
+
+        .acordeon-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .acordeon {
+            display: flex;
+            width: 100%;
+            max-width: 1101px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .acordeon__col1 {
+            width: 470px;
+            flex-shrink: 0;
+        }
+
+        .acordeon__col1--img {
+            width: 470px;
+            height: 326px;
+            background-image: url('https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/ac-consulta-evaluacion.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: height 0.4s ease;
+            overflow: hidden;
+        }
+
+        .acordeon.collapsed .acordeon__col1--img {
+            height: 104px;
+        }
+
+        .acordeon__col2 {
+            width: 609px;
+            position: relative;
+            padding-left: 22px;
+            flex-shrink: 0;
+        }
+
+        .acordeon__col2--btndes {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 29px;
+            height: 29px;
+            background-color: #5F5E5A;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            font-weight: 400;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .acordeon__col2--btndes:hover {
+            background-color: #4a4946;
+        }
+
+        .acordeon__col2--line {
+            width: 100%;
+            height: 2px;
+            background-color: #5F5E5A;
+            margin: 29px 0 28px 0;
+        }
+
+        .acordeon__col2--title {
+            font-size: 20px;
+            font-weight: 400;
+            color: #5F5E5A;
+            margin-bottom: 18px;
+            letter-spacing: 0.6px;
+            text-align: left;
+        }
+
+        .acordeon__col2--txt {
+            font-size: 14px;
+            font-weight: 300;
+            color: #5F5E5A;
+            line-height: 1.2;
+            margin-bottom: 35px;
+            opacity: 1;
+            max-height: 200px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .acordeon.collapsed .acordeon__col2--txt {
+            opacity: 0;
+            max-height: 0;
+            margin-bottom: 0;
+        }
+
+        .acordeon__col2--btncita {
+            display: inline-block;
+            background-color: #CFC5BA;
+            color: #5F5E5A;
+            padding: 14px 31px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 0.9px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .acordeon.collapsed .acordeon__col2--btncita {
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+        }
+
+        .acordeon__col2--btncita:hover {
+            background-color: #c4b8aa;
+            transform: translateY(-2px);
+        }
+
+        .acordeon.collapsed .acordeon__col2--btncita:hover {
+            transform: translateY(-10px);
+        }
+
+        .acordeon__col2--content {
+            transition: all 0.4s ease;
+        }
+
+        .acordeon.collapsed .acordeon__col2--content {
+            overflow: hidden;
+        }
+
+        /* Responsive */
+        @media (max-width: 1120px) {
+            .acordeon {
+                flex-direction: column;
+                max-width: 470px;
+            }
+
+            .acordeon__col1 {
+                width: 100%;
+            }
+
+            .acordeon__col1--img {
+                width: 100%;
+            }
+
+            .acordeon__col2 {
+                width: 100%;
+                padding-left: 0;
+                padding-top: 20px;
+            }
+
+            .acordeon__col2--btndes {
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .acordeon__col1--img {
+                height: 250px;
+            }
+
+            .acordeon.collapsed .acordeon__col1--img {
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="acordeon-container">
+        <!-- Primer acordeón - DESPLEGADO inicialmente -->
+        <div class="acordeon" data-accordion="1">
+            <div class="acordeon__col1">
+                <div class="acordeon__col1--img"></div>
+            </div>
+            <div class="acordeon__col2">
+                <button class="acordeon__col2--btndes" aria-label="Contraer acordeón">-</button>
+                <div class="acordeon__col2--line"></div>
+                <div class="acordeon__col2--content">
+                    <h3 class="acordeon__col2--title">CONSULTA DE EVALUACIÓN</h3>
+                    <p class="acordeon__col2--txt">En Renovare la medicina estética y cirugía plástica se abordan desde una perspectiva médica integral, ética y respetuosa. Evaluamos cada caso considerando tanto la salud física y emocional de la persona. Priorizando la seguridad, la naturalidad de los resultados y las motivaciones personales.<br><br>Nuestro objetivo es acompañarte en decisiones informadas, con intervenciones que promuevan bienestar, confianza personal y armonía, más allá de estándares rígidos de belleza.</p>
+                    <a href="https://ismaelb17.sg-host.com/reserva-1/" class="acordeon__col2--btncita" target="_blank">AGENDAR</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Segundo acordeón - CONTRAÍDO inicialmente -->
+        <div class="acordeon collapsed" data-accordion="2">
+            <div class="acordeon__col1">
+                <div class="acordeon__col1--img"></div>
+            </div>
+            <div class="acordeon__col2">
+                <button class="acordeon__col2--btndes" aria-label="Expandir acordeón">+</button>
+                <div class="acordeon__col2--line"></div>
+                <div class="acordeon__col2--content">
+                    <h3 class="acordeon__col2--title">CONSULTA DE EVALUACIÓN</h3>
+                    <p class="acordeon__col2--txt">En Renovare la medicina estética y cirugía plástica se abordan desde una perspectiva médica integral, ética y respetuosa. Evaluamos cada caso considerando tanto la salud física y emocional de la persona. Priorizando la seguridad, la naturalidad de los resultados y las motivaciones personales.<br><br>Nuestro objetivo es acompañarte en decisiones informadas, con intervenciones que promuevan bienestar, confianza personal y armonía, más allá de estándares rígidos de belleza.</p>
+                    <a href="https://ismaelb17.sg-host.com/reserva-1/" class="acordeon__col2--btncita" target="_blank">AGENDAR</a>
+                </div>
+            </div>
+        </div>
+
+    <div class="acordeon collapsed" data-accordion="3">
+        <div class="acordeon__col1">
+            <div class="acordeon__col1--img"></div>
+        </div>
+        <div class="acordeon__col2">
+            <button class="acordeon__col2--btndes" aria-label="Expandir acordeón">+</button>
+            <div class="acordeon__col2--line"></div>
+            <div class="acordeon__col2--content">
+                <h3 class="acordeon__col2--title">CONSULTA DE EVALUACIÓN</h3>
+                <p class="acordeon__col2--txt">En Renovare la medicina estética y cirugía plástica se abordan desde una perspectiva médica integral, ética y respetuosa. Evaluamos cada caso considerando tanto la salud física y emocional de la persona. Priorizando la seguridad, la naturalidad de los resultados y las motivaciones personales.<br><br>Nuestro objetivo es acompañarte en decisiones informadas, con intervenciones que promuevan bienestar, confianza personal y armonía, más allá de estándares rígidos de belleza.</p>
+                <a href="https://ismaelb17.sg-host.com/reserva-1/" class="acordeon__col2--btncita" target="_blank">AGENDAR</a>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Obtener todos los botones de acordeón
+            const accordionButtons = document.querySelectorAll('.acordeon__col2--btndes');
+            
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const accordion = this.closest('.acordeon');
+                    const isCollapsed = accordion.classList.contains('collapsed');
+                    
+                    // Toggle del estado
+                    accordion.classList.toggle('collapsed');
+                    
+                    // Cambiar el símbolo del botón
+                    if (isCollapsed) {
+                        this.textContent = '-';
+                        this.setAttribute('aria-label', 'Contraer acordeón');
+                    } else {
+                        this.textContent = '+';
+                        this.setAttribute('aria-label', 'Expandir acordeón');
+                    }
+                });
+            });
+            
+            // Función para ajustar acordeones en dispositivos móviles
+            function adjustAccordionForMobile() {
+                const accordions = document.querySelectorAll('.acordeon');
+                const isMobile = window.innerWidth <= 1120;
+                
+                accordions.forEach(accordion => {
+                    if (isMobile) {
+                        accordion.style.flexDirection = 'column';
+                    } else {
+                        accordion.style.flexDirection = 'row';
+                    }
+                });
+            }
+            
+            // Ejecutar al cargar y al redimensionar
+            adjustAccordionForMobile();
+            window.addEventListener('resize', adjustAccordionForMobile);
+        });
+    </script>
+</body>
+</html>

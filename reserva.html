@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva</title>
+</head>
+<body>
+
+    <!-- Estoy haciendo un proyecto de una pagina web para una clinica de medicina estetica y cirugia plastica, y necesito crear un sistema de reserva de citas.
+
+    En la primera parte de la reserva tengo dos tarjetas, con la siguiente estructura HTML: -->
+    <!-- Primera parte de la reserva -->
+    
+    <!-- Estilos para el sistema de navegación de reserva -->
+    <style>
+        .resparte1, .resparte2, .resparte3, .resparte4 {
+            transition: all 0.4s ease;
+        }
+        
+        .resparte2, .resparte3, .resparte4 {
+            display: none;
+        }
+        
+        .resparte1.active, .resparte2.active, .resparte3.active, .resparte4.active {
+            display: block;
+        }
+        
+        .rescard {
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .rescard:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .rescard.selected {
+            border: 2px solid #5F5E5A;
+            box-shadow: 0 5px 15px rgba(95, 94, 90, 0.2);
+        }
+        
+        .procard {
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .procard:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+        
+        .procard.selected {
+            border: 2px solid #5F5E5A;
+            box-shadow: 0 4px 12px rgba(95, 94, 90, 0.2);
+        }
+        
+        /* Botón de navegación */
+        .nav-button {
+            background: #5F5E5A;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-button:hover {
+            background: #4a4946;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Indicador de progreso */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .progress-step {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .progress-step.active {
+            background: #5F5E5A;
+        }
+        
+        .progress-step.completed {
+            background: #5F5E5A;
+            transform: scale(1.2);
+        }
+    </style>
+
+    <section id="brxe-971109" class="brxe-section resparte1"><div id="brxe-632240" class="brxe-container"><h3 id="brxe-bikkdt" class="brxe-heading reservar-titulo">ESCOGER UNIDAD</h3><div id="brxe-lojqkv" class="brxe-block">
+        <a id="brxe-koejrc" class="brxe-block rescard"><img width="458" height="226" src="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/Mask-group-27.png" class="brxe-image rescard__img css-filter size-full" alt="" id="brxe-rotthe" decoding="async" fetchpriority="high" data-type="string" sizes="(max-width: 458px) 100vw, 458px" srcset="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/Mask-group-27.png 458w, https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/Mask-group-27-300x148.png 300w"><div id="brxe-dhzmry" class="brxe-div rescard__body"><div id="brxe-uderiy" data-script-id="uderiy" class="brxe-progress-bar rescard__color"><div class="bar-wrapper"><div class="bar"><span data-width="40%" style="width: 40%;"></span></div></div></div><h5 id="brxe-kcqpat" class="brxe-heading rescard__title">UNIDAD DE ESTÉTICA CONSCIENTE</h5></div></a>
+        <a id="brxe-pcnjem" class="brxe-block rescard"><img width="458" height="226" src="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/Mask-group-9.png" class="brxe-image rescard__img css-filter size-full" alt="" id="brxe-glacra" decoding="async" data-type="string" sizes="(max-width: 458px) 100vw, 458px" srcset="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/Mask-group-9.png 458w, https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/Mask-group-9-300x148.png 300w"><div id="brxe-ihjeoi" class="brxe-div rescard__body"><div id="brxe-blmmqk" data-script-id="blmmqk" class="brxe-progress-bar rescard__color"><div class="bar-wrapper"><div class="bar"><span data-width="40%" style="width: 40%;"></span></div></div></div><h5 id="brxe-obdjrd" class="brxe-heading rescard__title">UNIDAD DE MEDICINA DEL ESTILO DE VIDA</h5></div></a>
+    </div></div></section>
+
+    <!-- Indicador de progreso -->
+    <div class="progress-indicator">
+        <div class="progress-step active" data-step="1"></div>
+        <div class="progress-step" data-step="2"></div>
+        <div class="progress-step" data-step="3"></div>
+        <div class="progress-step" data-step="4"></div>
+    </div>
+
+<!-- Segunda parte de la reserva -->
+<!-- En la segunda parte aparecen contenidos según lo seleccionado en la primera parte. Aparecen tarjetas con la siguiente estructura HTML: -->
+<section id="brxe-xsnrma" class="brxe-section resparte2"><div id="brxe-dpbchw" class="brxe-container"><h3 id="brxe-sfisgc" class="brxe-heading reservar-titulo">SELECCCIONE SU PROGRAMA</h3>
+    <!-- Tarjetas de programas que aparecen si alguien selecciona en la primera parte UNIDAD DE ESTÉTICA CONSCIENTE -->
+    <div id="brxe-kbmexh" class="brxe-block programas-UEC"><a id="brxe-ujzwnb" class="brxe-block procard"><img width="309" height="166" src="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua.png" class="brxe-image procard__img css-filter size-full" alt="" id="brxe-xitrxs" decoding="async" data-type="string" sizes="(max-width: 309px) 100vw, 309px" srcset="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua.png 309w, https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua-300x161.png 300w"><div id="brxe-haysie" class="brxe-div procard__color"></div><div id="brxe-lllkpz" class="brxe-div procard__body"><h3 id="brxe-etouss" class="brxe-heading procard__body--title">CONSULTA DE EVALUACIÓN</h3><h3 id="brxe-gpwddl" class="brxe-heading procard__body--subtit">Dra. Ross Mary Angulo</h3></div></a><a id="brxe-qvdqpf" class="brxe-block procard"><img width="309" height="166" src="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua.png" class="brxe-image procard__img css-filter size-full" alt="" id="brxe-rkhkky" decoding="async" data-type="string" sizes="(max-width: 309px) 100vw, 309px" srcset="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua.png 309w, https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua-300x161.png 300w"><div id="brxe-upiwni" class="brxe-div procard__color"></div><div id="brxe-gwifbf" class="brxe-div procard__body"><h3 id="brxe-wylnla" class="brxe-heading procard__body--title">Ritual de limpieza facial</h3><h3 id="brxe-oajmli" class="brxe-heading procard__body--subtit">Dra. Ross Mary Angulo</h3></div></a></div>
+
+    <!-- Tarjetas de programas que aparecen si alguien selecciona en la primera parte UNIDAD DE MEDICINA DEL ESTILO DE VIDA -->
+    <div id="brxe-gkosev" class="brxe-block programas-UMEV"><a id="brxe-zylboh" class="brxe-block procard"><img width="309" height="166" src="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua.png" class="brxe-image procard__img css-filter size-full" alt="" id="brxe-htghkk" decoding="async" data-type="string" sizes="(max-width: 309px) 100vw, 309px" srcset="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua.png 309w, https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua-300x161.png 300w"><div id="brxe-xnvuke" class="brxe-div procard__color"></div><div id="brxe-afxpzb" class="brxe-div procard__body"><h3 id="brxe-eosspl" class="brxe-heading procard__body--title">Evaluación integral</h3><h3 id="brxe-zcjzmm" class="brxe-heading procard__body--subtit">Dra. Ross Mary Angulo</h3></div></a><a id="brxe-bykkds" class="brxe-block procard"><img width="309" height="166" src="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua.png" class="brxe-image procard__img css-filter size-full" alt="" id="brxe-etkkls" decoding="async" data-type="string" sizes="(max-width: 309px) 100vw, 309px" srcset="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua.png 309w, https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/img-pro-evalua-300x161.png 300w"><div id="brxe-zfossn" class="brxe-div procard__color"></div><div id="brxe-sriojq" class="brxe-div procard__body"><h3 id="brxe-eunxah" class="brxe-heading procard__body--title">NUTRICIÓN</h3><h3 id="brxe-zqaczh" class="brxe-heading procard__body--subtit">Dra. Ross Mary Angulo</h3></div></a></div>
+<button class="nav-button" id="nextToStep3" style="display: none;">Seleccionar fecha y hora</button>
+</div>
+</section>
+
+
+
+<!-- Tercera parte de la reserva -->
+<!-- En la tercera parte aparecen contenidos según lo seleccionado en la segunda parte. Aparecen para seleccionar fecha y hora de la cita. Aparecen los siguientes contenidos: -->
+
+<section id="brxe-uxizru" class="brxe-section resparte3"><div id="brxe-isonxr" class="brxe-container"><div id="brxe-rkadmv" class="brxe-block"><h3 id="brxe-uorxgy" class="brxe-heading reservar-titulo">Fecha de la cita</h3><div id="brxe-odqydw" data-script-id="odqydw" class="brxe-code"><div class="selecdate" id="dateSelector">
+    <!-- Sección de fecha -->
+    <div class="date-section">
+        <div class="i-cal">
+            <img src="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/i-cal.svg" alt="icono de calendario">
+        </div>
+        <div class="date-content">
+            <div class="date-label">Fecha</div>
+            <div class="date-value" id="selectedDate">30 jul 2025</div>
+        </div>
+    </div>
+
+    <!-- Línea divisoria -->
+    <div class="divider"></div>
+
+    <!-- Sección de horario -->
+    <div class="time-section">
+        <div class="i-clock">
+            <img src="https://ismaelb17.sg-host.com/wp-content/uploads/2025/07/i-clock.svg" alt="icono de reloj">
+        </div>
+        <div class="time-content">
+            <div class="time-label">Horario</div>
+            <div class="time-value" id="selectedTime">9:00 a.m.</div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de selección -->
+<div class="modal" id="dateTimeModal">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal">×</button>
+        <h3 class="modal-title">Seleccionar Fecha y Hora</h3>
+        
+        <input type="date" class="date-input" id="dateInput" min="2025-07-30">
+        
+        <div class="time-slots" id="timeSlots">
+            <div class="time-slot" data-time="09:00 a.m.">09:00 a.m.</div>
+            <div class="time-slot" data-time="10:00 a.m.">10:00 a.m.</div>
+            <div class="time-slot" data-time="11:00 a.m.">11:00 a.m.</div>
+            <div class="time-slot" data-time="12:00 p.m.">12:00 p.m.</div>
+            <div class="time-slot" data-time="02:00 p.m.">02:00 p.m.</div>
+            <div class="time-slot" data-time="03:00 p.m.">03:00 p.m.</div>
+            <div class="time-slot" data-time="04:00 p.m.">04:00 p.m.</div>
+            <div class="time-slot" data-time="05:00 p.m.">05:00 p.m.</div>
+            <div class="time-slot" data-time="06:00 p.m.">06:00 p.m.</div>
+        </div>
+        
+        <button class="confirm-btn" id="confirmSelection">Confirmar Selección</button>
+    </div>
+</div>
+<style>.selecdate {
+        width: 522px;
+        height: 109px;
+        max-width: 100%;
+        background: transparent;
+        border: 0.8px solid #5F5E5A;
+        border-radius: 14px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin: 20px auto;
+    }
+
+    .selecdate:hover {
+        border-color: #4a4946;
+        box-shadow: 0 2px 8px rgba(95, 94, 90, 0.1);
+    }
+
+    .selecdate.active {
+        border-color: #5F5E5A;
+        box-shadow: 0 4px 12px rgba(95, 94, 90, 0.15);
+    }
+
+    .date-section {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        padding-left: 25px;
+        height: 100%;
+    }
+
+    .i-cal {
+        width: 33px;
+        height: 33px;
+        margin-right: 30px;
+        flex-shrink: 0;
+    }
+
+    .i-cal svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .date-content {
+        flex: 1;
+    }
+
+    .date-label {
+        font-size: 15px;
+        font-weight: 400;
+        color: #5F5E5A;
+        line-height: 1.2;
+        letter-spacing: 0.45px;
+        margin-bottom: 7px;
+    }
+
+    .date-value {
+        font-size: 24px;
+        font-weight: 400;
+        color: #5F5E5A;
+        line-height: 1.2;
+        letter-spacing: 0.72px;
+    }
+
+    .divider {
+        width: 0.8px;
+        height: 72px;
+        background-color: #5F5E5A;
+        margin: 0 14px;
+    }
+
+    .time-section {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding-right: 25px;
+    }
+
+    .i-clock {
+        width: 42px;
+        height: 42px;
+        margin-right: 25px;
+        flex-shrink: 0;
+    }
+
+    .i-clock svg {
+        width: 100%;
+        height: 100%;
+    }
+
+    .time-content {
+        flex: 1;
+    }
+
+    .time-label {
+        font-size: 15px;
+        font-weight: 400;
+        color: #5F5E5A;
+        line-height: 1.2;
+        letter-spacing: 0.45px;
+        margin-bottom: 7px;
+    }
+
+    .time-value {
+        font-size: 24px;
+        font-weight: 400;
+        color: rgba(95, 94, 90, 0.42);
+        line-height: 1.2;
+        letter-spacing: 0.72px;
+    }
+
+    .time-value.selected {
+        color: #5F5E5A;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal.show {
+        display: flex;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: 14px;
+        padding: 30px;
+        max-width: 400px;
+        width: 90%;
+        position: relative;
+    }
+
+    .modal-close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: #5F5E5A;
+    }
+
+    .modal-title {
+        font-size: 20px;
+        font-weight: 400;
+        color: #5F5E5A;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .date-input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #5F5E5A;
+        border-radius: 8px;
+        font-size: 16px;
+        margin-bottom: 20px;
+        font-family: inherit;
+    }
+
+    .time-slots {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .time-slot {
+        padding: 10px;
+        border: 1px solid #5F5E5A;
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: white;
+        color: #5F5E5A;
+    }
+
+    .time-slot:hover {
+        background: #f0f0f0;
+    }
+
+    .time-slot.selected {
+        background: #5F5E5A;
+        color: white;
+    }
+
+    .confirm-btn {
+        width: 100%;
+        padding: 12px;
+        background: #5F5E5A;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .confirm-btn:hover {
+        background: #4a4946;
+    }
+
+    @media (max-width: 600px) {
+        .selecdate {
+            width: 100%;
+            height: auto;
+            min-height: 109px;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .divider {
+            width: 80%;
+            height: 0.8px;
+            margin: 15px 0;
+        }
+
+        .date-section, .time-section {
+            width: 100%;
+            justify-content: center;
+            padding: 0;
+        }
+    }</style>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    const dateSelector = document.getElementById('dateSelector');
+    const modal = document.getElementById('dateTimeModal');
+    const closeModal = document.getElementById('closeModal');
+    const dateInput = document.getElementById('dateInput');
+    const timeSlots = document.getElementById('timeSlots');
+    const confirmBtn = document.getElementById('confirmSelection');
+    const selectedDateEl = document.getElementById('selectedDate');
+    const selectedTimeEl = document.getElementById('selectedTime');
+
+    let selectedDate = '';
+    let selectedTime = '9:00 a.m.';
+
+    // Configurar fecha mínima y por defecto (hoy)
+    const today = new Date();
+    const minDate = today.toISOString().split('T')[0];
+    dateInput.min = minDate;
+
+    // Establecer fecha por defecto (hoy)
+    const defaultDate = minDate;
+    dateInput.value = defaultDate;
+    selectedDate = defaultDate;
+
+    // Mostrar fecha de hoy formateada en español (evitar problema de zona horaria)
+    const todayFormatted = today.toLocaleDateString('es-ES', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+    });
+    document.getElementById('selectedDate').textContent = todayFormatted;
+
+    // Abrir modal
+    dateSelector.addEventListener('click', function() {
+        modal.classList.add('show');
+        dateSelector.classList.add('active');
+    });
+
+    // Cerrar modal
+    closeModal.addEventListener('click', closeModalHandler);
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModalHandler();
+        }
+    });
+
+    function closeModalHandler() {
+        modal.classList.remove('show');
+        dateSelector.classList.remove('active');
+    }
+
+    // Selección de horario
+    timeSlots.addEventListener('click', function(e) {
+        if (e.target.classList.contains('time-slot')) {
+            // Remover selección anterior
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            
+            // Agregar selección actual
+            e.target.classList.add('selected');
+            selectedTime = e.target.dataset.time;
+        }
+    });
+
+    // Confirmar selección
+    confirmBtn.addEventListener('click', function() {
+        selectedDate = dateInput.value;
+        
+        if (selectedDate && selectedTime) {
+            // Formatear fecha para mostrar (evitar problema de zona horaria)
+            const dateParts = selectedDate.split('-');
+            const date = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            const formattedDate = date.toLocaleDateString('es-ES', options);
+            
+            selectedDateEl.textContent = formattedDate;
+            selectedTimeEl.textContent = selectedTime;
+            selectedTimeEl.classList.add('selected');
+            
+            closeModalHandler();
+            
+            // Disparar evento personalizado para integración
+            const event = new CustomEvent('dateTimeSelected', {
+                detail: {
+                    date: selectedDate,
+                    time: selectedTime,
+                    formattedDate: formattedDate
+                }
+            });
+            document.dispatchEvent(event);
+        }
+    });
+
+    // Marcar horario por defecto como seleccionado
+    document.querySelector(`[data-time="${selectedTime}"]`).classList.add('selected');
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('show')) {
+            closeModalHandler();
+        }
+    });
+
+    // Evento personalizado para escuchar cambios
+    document.addEventListener('dateTimeSelected', function(e) {
+        console.log('Fecha y hora seleccionadas:', e.detail);
+        // Aquí puedes agregar lógica adicional, como enviar datos a un servidor
+    });
+});</script>
+
+</div></div></div>
+<button class="nav-button" id="nextToStep4" style="display: none;">Continuar con los datos</button>
+</section>
+
+
+<!-- Cuarta parte de la reserva -->
+
+<section id="brxe-dlpirq" class="brxe-section resparte4">
+    <div id="brxe-jiqsdn" class="brxe-container">
+       <div id="brxe-ibqfyl" class="brxe-block">
+          <h3 id="brxe-bennty" class="brxe-heading reservar-titulo">Datos de la persona</h3>
+          <form id="brxe-klwqnd" data-script-id="klwqnd" class="brxe-form" method="post" data-element-id="klwqnd">
+             <div class="form-group" role="group">
+                <input id="form-field-5413bb" name="form-field-d3ee1d" aria-label="Name" spellcheck="false" type="text" value="" placeholder="Nombre" required="">
+             </div>
+             <div class="form-group" role="group">
+                <input id="form-field-8fdea9" name="form-field-cmhphh" aria-label="Surname" spellcheck="false" type="text" value="" placeholder="Apellido" required="">
+             </div>
+             <div class="form-group" role="group">
+                <input id="form-field-f330e3" name="form-field-lmyisq" aria-label="dnipasaport" spellcheck="false" type="text" value="" placeholder="DNI / Pasaporte" required="">
+             </div>
+             <div class="form-group" role="group">
+                <input id="form-field-80ed84" name="form-field-qamuww" aria-label="phone" type="tel" value="" placeholder="Teléfono" required="">
+             </div>
+                           <div class="form-group" role="group">
+                 <input id="form-field-1e3a41" name="form-field-e74fa4" aria-label="Email" type="email" value="" placeholder="Correo electrónico" maxlength="320" required="">
+              </div>
+              
+              <!-- Campos hidden para datos de la reserva -->
+              <input type="hidden" name="form-field-apwoei" id="apwoei" value="">
+              <input type="hidden" name="form-field-zkrmyt" id="zkrmyt" value="">
+              <input type="hidden" name="form-field-gcwkys" id="gcwkys" value="">
+              <input type="hidden" name="form-field-wjqndb" id="wjqndb" value="">
+              <input type="hidden" name="form-field-anodir" id="anodir" value="">
+              
+              <div class="form-group submit-button-wrapper">
+                <button type="submit" class="bricks-button xl">
+                   <span class="text">RESERVAR</span>
+                   <span class="loading">
+                      <svg version="1.1" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                         <g stroke-linecap="round" stroke-width="1" stroke="currentColor" fill="none" stroke-linejoin="round">
+                            <path d="M0.927,10.199l2.787,4.151l3.205,-3.838"></path>
+                            <path d="M23.5,14.5l-2.786,-4.15l-3.206,3.838"></path>
+                            <path d="M20.677,10.387c0.834,4.408 -2.273,8.729 -6.509,9.729c-2.954,0.699 -5.916,-0.238 -7.931,-2.224"></path>
+                            <path d="M3.719,14.325c-1.314,-4.883 1.969,-9.675 6.538,-10.753c3.156,-0.747 6.316,0.372 8.324,2.641"></path>
+                         </g>
+                         <path fill="none" d="M0,0h24v24h-24Z"></path>
+                      </svg>
+                   </span>
+                </button>
+             </div>
+          </form>
+       </div>
+       <div id="brxe-sofgtu" class="brxe-block">
+          <h3 id="brxe-xznydg" class="brxe-heading reservar-titulo">Resumen de la cita</h3>
+          <div id="brxe-rkrswx" class="brxe-block resresumen">
+             <h3 id="brxe-ngwgib" class="brxe-heading resresumen__unidad">UNIDAD DE MEDICINA DEL ESTILO DE VIDA</h3>
+             <h3 id="brxe-uvxkht" class="brxe-heading resresumen__programa">Evaluación integral</h3>
+             <h3 id="brxe-pudbzj" class="brxe-heading resresumen__datehour">31 julio 2025 - 10:00 am</h3>
+             <h3 id="brxe-hvicjk" class="brxe-heading resresumen__dr">Dra. Ross Mary Angulo</h3>
+          </div>
+       </div>
+    </div>
+ </section>
+ 
+
+<!-- Script principal de navegación de reserva -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Variables del sistema de reserva
+    let currentStep = 1;
+    let selectedUnit = '';
+    let selectedProgram = '';
+    let selectedDate = '';
+    let selectedTime = '';
+    let selectedDoctor = 'Dra. Ross Mary Angulo';
+    
+    // Elementos del DOM
+    const parts = {
+        1: document.querySelector('.resparte1'),
+        2: document.querySelector('.resparte2'),
+        3: document.querySelector('.resparte3'),
+        4: document.querySelector('.resparte4')
+    };
+    
+    const progressSteps = document.querySelectorAll('.progress-step');
+    const unitCards = document.querySelectorAll('.rescard');
+    const programCards = document.querySelectorAll('.procard');
+    const nextToStep3Button = document.getElementById('nextToStep3');
+    const nextToStep4Button = document.getElementById('nextToStep4');
+    
+    // Elementos del resumen
+    const summaryUnit = document.getElementById('brxe-ngwgib');
+    const summaryProgram = document.getElementById('brxe-uvxkht');
+    const summaryDateTime = document.getElementById('brxe-pudbzj');
+    const summaryDoctor = document.getElementById('brxe-hvicjk');
+    
+    // Inicializar - Solo mostrar primera parte
+    showStep(1);
+    
+    // Funciones principales
+    function showStep(step) {
+        // Ocultar todas las partes
+        Object.values(parts).forEach(part => {
+            if (part) {
+                part.style.display = 'none';
+                part.classList.remove('active');
+            }
+        });
+        
+        // Mostrar la parte actual
+        if (parts[step]) {
+            parts[step].style.display = 'block';
+            parts[step].classList.add('active');
+        }
+        
+        // Actualizar indicador de progreso
+        updateProgressIndicator(step);
+        
+        currentStep = step;
+        
+        // Ocultar botones de navegación al cambiar de paso
+        if (nextToStep3Button) nextToStep3Button.style.display = 'none';
+        if (nextToStep4Button) nextToStep4Button.style.display = 'none';
+        
+        // Scroll suave al inicio
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    function updateProgressIndicator(activeStep) {
+        progressSteps.forEach((step, index) => {
+            const stepNumber = index + 1;
+            step.classList.remove('active', 'completed');
+            
+            if (stepNumber < activeStep) {
+                step.classList.add('completed');
+            } else if (stepNumber === activeStep) {
+                step.classList.add('active');
+            }
+        });
+    }
+    
+    function updateSummary() {
+        if (summaryUnit) summaryUnit.textContent = selectedUnit;
+        if (summaryProgram) summaryProgram.textContent = selectedProgram;
+        if (summaryDateTime && selectedDate && selectedTime) {
+            // Formatear fecha para mostrar (evitar problema de zona horaria)
+            const dateParts = selectedDate.split('-');
+            const date = new Date(dateParts[0], dateParts[1] - 1, dateParts[2]);
+            const formattedDate = date.toLocaleDateString('es-ES', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            summaryDateTime.textContent = `${formattedDate} - ${selectedTime}`;
+        }
+        if (summaryDoctor) summaryDoctor.textContent = selectedDoctor;
+        
+        // Actualizar campos hidden del formulario
+        updateHiddenFields();
+    }
+    
+    function updateHiddenFields() {
+        const hiddenUnit = document.querySelector('[name="form-field-apwoei"]');
+        const hiddenProgram = document.querySelector('[name="form-field-zkrmyt"]');
+        const hiddenDate = document.querySelector('[name="form-field-gcwkys"]');
+        const hiddenTime = document.querySelector('[name="form-field-wjqndb"]');
+        const hiddenDoctor = document.querySelector('[name="form-field-anodir"]');
+        
+        if (hiddenUnit) hiddenUnit.value = selectedUnit;
+        if (hiddenProgram) hiddenProgram.value = selectedProgram;
+        if (hiddenDate) hiddenDate.value = selectedDate;
+        if (hiddenTime) hiddenTime.value = selectedTime;
+        if (hiddenDoctor) hiddenDoctor.value = selectedDoctor;
+    }
+    
+    // Eventos para selección de unidad (Parte 1)
+    unitCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Remover selección anterior
+            unitCards.forEach(c => c.classList.remove('selected'));
+            
+            // Agregar selección actual
+            this.classList.add('selected');
+            
+            // Obtener el texto de la unidad seleccionada
+            const titleElement = this.querySelector('.rescard__title');
+            selectedUnit = titleElement ? titleElement.textContent.trim() : '';
+            
+            console.log('Unidad seleccionada:', selectedUnit);
+            
+            // Actualizar campos hidden
+            updateHiddenFields();
+            
+            // Mostrar los programas correspondientes
+            showProgramsForUnit(selectedUnit);
+            
+            // Avanzar a la parte 2 después de un pequeño delay
+            setTimeout(() => {
+                showStep(2);
+            }, 300);
+        });
+    });
+    
+    function showProgramsForUnit(unit) {
+        const uecPrograms = document.querySelector('.programas-UEC');
+        const umevPrograms = document.querySelector('.programas-UMEV');
+        
+        if (unit.includes('ESTÉTICA CONSCIENTE')) {
+            if (uecPrograms) uecPrograms.style.display = 'block';
+            if (umevPrograms) umevPrograms.style.display = 'none';
+        } else if (unit.includes('MEDICINA DEL ESTILO DE VIDA')) {
+            if (uecPrograms) uecPrograms.style.display = 'none';
+            if (umevPrograms) umevPrograms.style.display = 'block';
+        }
+    }
+    
+    // Eventos para selección de programa (Parte 2)
+    programCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Remover selección anterior
+            programCards.forEach(c => c.classList.remove('selected'));
+            
+            // Agregar selección actual
+            this.classList.add('selected');
+            
+            // Obtener el texto del programa seleccionado
+            const titleElement = this.querySelector('.procard__body--title');
+            selectedProgram = titleElement ? titleElement.textContent.trim() : '';
+            
+            console.log('Programa seleccionado:', selectedProgram);
+            
+            // Actualizar campos hidden
+            updateHiddenFields();
+            
+            // Mostrar botón para continuar a la siguiente parte
+            if (nextToStep3Button) {
+                nextToStep3Button.style.display = 'block';
+            }
+            
+            // Avanzar a la parte 3 después de un pequeño delay
+            setTimeout(() => {
+                showStep(3);
+            }, 300);
+        });
+    });
+    
+    // Evento para cuando se selecciona fecha y hora (Parte 3)
+    document.addEventListener('dateTimeSelected', function(e) {
+        selectedDate = e.detail.date;
+        selectedTime = e.detail.time;
+        
+        console.log('Fecha y hora seleccionadas:', selectedDate, selectedTime);
+        
+        // Actualizar campos hidden
+        updateHiddenFields();
+        
+        // Mostrar botón para continuar
+        if (nextToStep4Button) {
+            nextToStep4Button.style.display = 'block';
+        }
+    });
+    
+    // Evento para avanzar a la parte 3
+    if (nextToStep3Button) {
+        nextToStep3Button.addEventListener('click', function() {
+            showStep(3);
+        });
+    }
+    
+    // Evento para avanzar a la parte 4
+    if (nextToStep4Button) {
+        nextToStep4Button.addEventListener('click', function() {
+            updateSummary();
+            showStep(4);
+        });
+    }
+    
+    // Permitir navegación directa haciendo clic en los pasos del progreso
+    progressSteps.forEach((step, index) => {
+        step.addEventListener('click', function() {
+            const stepNumber = index + 1;
+            
+            // Solo permitir ir a pasos anteriores o al paso actual
+            if (stepNumber <= currentStep) {
+                showStep(stepNumber);
+            }
+        });
+    });
+    
+    // Validación del formulario y finalización
+    const form = document.querySelector('.brxe-form');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Actualizar campos hidden antes del envío
+            updateHiddenFields();
+            
+            // Obtener datos del formulario
+            const formData = new FormData(form);
+            const reservationData = {
+                nombre: formData.get('form-field-d3ee1d'),
+                apellido: formData.get('form-field-cmhphh'),
+                dni: formData.get('form-field-lmyisq'),
+                telefono: formData.get('form-field-qamuww'),
+                email: formData.get('form-field-e74fa4'),
+                unidad: selectedUnit,
+                programa: selectedProgram,
+                fecha: selectedDate,
+                hora: selectedTime,
+                doctor: selectedDoctor
+            };
+            
+            console.log('Datos de la reserva:', reservationData);
+            
+            // Aquí puedes agregar la lógica para enviar los datos al servidor
+            alert('¡Reserva realizada con éxito! Recibirás un email de confirmación.');
+        });
+    }
+    
+    // Debug: Mostrar estado actual
+    console.log('Sistema de reserva inicializado');
+    console.log('Paso actual:', currentStep);
+});
+</script>
+
+</body>
+</html>

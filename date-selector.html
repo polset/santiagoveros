@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector de Fecha y Hora - RENOVARE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Luxora Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f5;
+            padding: 40px 20px;
+        }
+
+        .selector-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .selecdate {
+            width: 522px;
+            height: 109px;
+            background: transparent;
+            border: 0.8px solid #5F5E5A;
+            border-radius: 14px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .selecdate:hover {
+            border-color: #4a4946;
+            box-shadow: 0 2px 8px rgba(95, 94, 90, 0.1);
+        }
+
+        .selecdate.active {
+            border-color: #5F5E5A;
+            box-shadow: 0 4px 12px rgba(95, 94, 90, 0.15);
+        }
+
+        /* Sección de fecha */
+        .date-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding-left: 25px;
+            height: 100%;
+        }
+
+        .i-cal {
+            width: 33px;
+            height: 33px;
+            margin-right: 30px;
+            flex-shrink: 0;
+        }
+
+        .i-cal svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .date-content {
+            flex: 1;
+        }
+
+        .date-label {
+            font-size: 15px;
+            font-weight: 400;
+            color: #5F5E5A;
+            line-height: 1.2;
+            letter-spacing: 0.45px;
+            margin-bottom: 7px;
+        }
+
+        .date-value {
+            font-size: 24px;
+            font-weight: 400;
+            color: #5F5E5A;
+            line-height: 1.2;
+            letter-spacing: 0.72px;
+        }
+
+        /* Línea divisoria */
+        .divider {
+            width: 0.8px;
+            height: 72px;
+            background-color: #5F5E5A;
+            margin: 0 14px;
+        }
+
+        /* Sección de horario */
+        .time-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            height: 100%;
+            padding-right: 25px;
+        }
+
+        .i-clock {
+            width: 42px;
+            height: 42px;
+            margin-right: 25px;
+            flex-shrink: 0;
+        }
+
+        .i-clock svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .time-content {
+            flex: 1;
+        }
+
+        .time-label {
+            font-size: 15px;
+            font-weight: 400;
+            color: #5F5E5A;
+            line-height: 1.2;
+            letter-spacing: 0.45px;
+            margin-bottom: 7px;
+        }
+
+        .time-value {
+            font-size: 24px;
+            font-weight: 400;
+            color: rgba(95, 94, 90, 0.42);
+            line-height: 1.2;
+            letter-spacing: 0.72px;
+        }
+
+        .time-value.selected {
+            color: #5F5E5A;
+        }
+
+        /* Modal de selección */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 14px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #5F5E5A;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 400;
+            color: #5F5E5A;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .date-input, .time-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #5F5E5A;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-family: inherit;
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .time-slot {
+            padding: 10px;
+            border: 1px solid #5F5E5A;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            color: #5F5E5A;
+        }
+
+        .time-slot:hover {
+            background: #f0f0f0;
+        }
+
+        .time-slot.selected {
+            background: #5F5E5A;
+            color: white;
+        }
+
+        .confirm-btn {
+            width: 100%;
+            padding: 12px;
+            background: #5F5E5A;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .confirm-btn:hover {
+            background: #4a4946;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .selecdate {
+                width: 100%;
+                max-width: 522px;
+                height: auto;
+                min-height: 109px;
+                flex-direction: column;
+                padding: 20px;
+            }
+
+            .divider {
+                width: 80%;
+                height: 0.8px;
+                margin: 15px 0;
+            }
+
+            .date-section, .time-section {
+                width: 100%;
+                justify-content: center;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="selector-container">
+        <div class="selecdate" id="dateSelector">
+            <!-- Sección de fecha -->
+            <div class="date-section">
+                <div class="i-cal">
+                    <svg viewBox="0 0 33 33" fill="none">
+                        <path d="M6.58 22.36H20.26V25.36H6.58V22.36Z" fill="#5F5E5A"/>
+                        <path d="M6.58 16.68H15.58V19.68H6.58V16.68Z" fill="#5F5E5A"/>
+                        <path d="M29.02 7.34V29.98C29.02 31.64 27.68 32.98 26.02 32.98H4.02C2.36 32.98 1.02 31.64 1.02 29.98V7.34C1.02 5.68 2.36 4.34 4.02 4.34H6.02V1.34H9.02V4.34H21.02V1.34H24.02V4.34H26.02C27.68 4.34 29.02 5.68 29.02 7.34ZM4.02 10.34V29.98H26.02V10.34H4.02Z" fill="#5F5E5A"/>
+                    </svg>
+                </div>
+                <div class="date-content">
+                    <div class="date-label">Fecha</div>
+                    <div class="date-value" id="selectedDate">Seleccionar fecha</div>
+                </div>
+            </div>
+
+            <!-- Línea divisoria -->
+            <div class="divider"></div>
+
+            <!-- Sección de horario -->
+            <div class="time-section">
+                <div class="i-clock">
+                    <svg viewBox="0 0 42 42" fill="none">
+                        <circle cx="21" cy="21" r="20" stroke="#5F5E5A" stroke-width="1" fill="none"/>
+                        <circle cx="8.51" cy="8.49" r="5.25" fill="#5F5E5A"/>
+                        <circle cx="33.51" cy="8.49" r="5.25" fill="#5F5E5A"/>
+                        <path d="M21 12.82V21L25.18 25.18" stroke="#5F5E5A" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="time-content">
+                    <div class="time-label">Horario</div>
+                    <div class="time-value" id="selectedTime">9:00 a.m.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de selección -->
+    <div class="modal" id="dateTimeModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h3 class="modal-title">Seleccionar Fecha y Hora</h3>
+            
+            <input type="date" class="date-input" id="dateInput">
+            
+            <div class="time-slots" id="timeSlots">
+                <div class="time-slot" data-time="09:00 a.m.">09:00 a.m.</div>
+                <div class="time-slot" data-time="10:00 a.m.">10:00 a.m.</div>
+                <div class="time-slot" data-time="11:00 a.m.">11:00 a.m.</div>
+                <div class="time-slot" data-time="12:00 p.m.">12:00 p.m.</div>
+                <div class="time-slot" data-time="02:00 p.m.">02:00 p.m.</div>
+                <div class="time-slot" data-time="03:00 p.m.">03:00 p.m.</div>
+                <div class="time-slot" data-time="04:00 p.m.">04:00 p.m.</div>
+                <div class="time-slot" data-time="05:00 p.m.">05:00 p.m.</div>
+                <div class="time-slot" data-time="06:00 p.m.">06:00 p.m.</div>
+            </div>
+            
+            <button class="confirm-btn" id="confirmSelection">Confirmar Selección</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateSelector = document.getElementById('dateSelector');
+            const modal = document.getElementById('dateTimeModal');
+            const closeModal = document.getElementById('closeModal');
+            const dateInput = document.getElementById('dateInput');
+            const timeSlots = document.getElementById('timeSlots');
+            const confirmBtn = document.getElementById('confirmSelection');
+            const selectedDateEl = document.getElementById('selectedDate');
+            const selectedTimeEl = document.getElementById('selectedTime');
+
+            let selectedDate = '';
+            let selectedTime = '9:00 a.m.';
+
+            // Configurar fecha mínima y por defecto (hoy)
+            const today = new Date();
+            const minDate = today.toISOString().split('T')[0];
+            dateInput.min = minDate;
+
+            // Establecer fecha por defecto (hoy)
+            const defaultDate = minDate;
+            dateInput.value = defaultDate;
+            selectedDate = defaultDate;
+
+            // Mostrar fecha de hoy formateada en español
+            const todayFormatted = today.toLocaleDateString('es-ES', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric'
+            });
+            document.getElementById('selectedDate').textContent = todayFormatted;
+
+            // Abrir modal
+            dateSelector.addEventListener('click', function() {
+                modal.classList.add('show');
+                dateSelector.classList.add('active');
+            });
+
+            // Cerrar modal
+            closeModal.addEventListener('click', closeModalHandler);
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModalHandler();
+                }
+            });
+
+            function closeModalHandler() {
+                modal.classList.remove('show');
+                dateSelector.classList.remove('active');
+            }
+
+            // Selección de horario
+            timeSlots.addEventListener('click', function(e) {
+                if (e.target.classList.contains('time-slot')) {
+                    // Remover selección anterior
+                    document.querySelectorAll('.time-slot').forEach(slot => {
+                        slot.classList.remove('selected');
+                    });
+                    
+                    // Agregar selección actual
+                    e.target.classList.add('selected');
+                    selectedTime = e.target.dataset.time;
+                }
+            });
+
+            // Confirmar selección
+            confirmBtn.addEventListener('click', function() {
+                selectedDate = dateInput.value;
+                
+                if (selectedDate && selectedTime) {
+                    // Formatear fecha para mostrar
+                    const date = new Date(selectedDate);
+                    const options = { day: 'numeric', month: 'short', year: 'numeric' };
+                    const formattedDate = date.toLocaleDateString('es-ES', options);
+                    
+                    selectedDateEl.textContent = formattedDate;
+                    selectedTimeEl.textContent = selectedTime;
+                    selectedTimeEl.classList.add('selected');
+                    
+                    closeModalHandler();
+                    
+                    // Disparar evento personalizado para integración
+                    const event = new CustomEvent('dateTimeSelected', {
+                        detail: {
+                            date: selectedDate,
+                            time: selectedTime,
+                            formattedDate: formattedDate
+                        }
+                    });
+                    document.dispatchEvent(event);
+                }
+            });
+
+            // Marcar horario por defecto como seleccionado
+            document.querySelector(`[data-time="${selectedTime}"]`).classList.add('selected');
+
+            // Cerrar con Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && modal.classList.contains('show')) {
+                    closeModalHandler();
+                }
+            });
+
+            // Evento personalizado para escuchar cambios
+            document.addEventListener('dateTimeSelected', function(e) {
+                console.log('Fecha y hora seleccionadas:', e.detail);
+                // Aquí puedes agregar lógica adicional, como enviar datos a un servidor
+            });
+        });
+    </script>
+</body>
+</html>
